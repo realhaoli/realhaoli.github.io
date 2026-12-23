@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="Henry Li">
+
+
+
+
+
+<title>Deep Agents学习笔记 | Hao&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        <!-- MathJax配置，可通过单美元符号书写行内公式等 -->
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+    "HTML-CSS": {
+        preferredFont: "TeX",
+        availableFonts: ["STIX","TeX"],
+        linebreaks: { automatic:true },
+        EqnChunk: (MathJax.Hub.Browser.isMobile ? 10 : 50)
+    },
+    tex2jax: {
+        inlineMath: [ ["$", "$"], ["\\(","\\)"] ],
+        processEscapes: true,
+        ignoreClass: "tex2jax_ignore|dno",
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+        equationNumbers: { autoNumber: "AMS" },
+        noUndefined: { attributes: { mathcolor: "red", mathbackground: "#FFEEEE", mathsize: "90%" } },
+        Macros: { href: "{}" }
+    },
+    messageStyle: "none"
+    });
+</script>
+<!-- 给MathJax元素添加has-jax class -->
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+<!-- 通过连接CDN加载MathJax的js代码 -->
+<script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+
+    
+
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">Hao&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives">文章</a>
+                
+                <a class="menu-item" href="/category">分类</a>
+                
+                <a class="menu-item" href="/tag">标签</a>
+                
+                <a class="menu-item" href="/about">关于</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">Hao&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives">文章</a>
+                
+                <a class="menu-item" href="/category">分类</a>
+                
+                <a class="menu-item" href="/tag">标签</a>
+                
+                <a class="menu-item" href="/about">关于</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+    
+        <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">关闭目录</a>
+        <a onclick="go_top()">回到顶部</a>
+        <a onclick="go_bottom()">前往底部</a>
+    </div>
+</div>
+
+<script>
+    var tocbot_timer;
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        scrollSmooth: true,
+        onClick: extend_click,
+    };
+
+    function extend_click() {
+        clearTimeout(tocbot_timer);
+        tocbot_timer = setTimeout(function() {
+            tocbot.refresh(obj_merge(tocbot_default_config, {
+                hasInnerContainers: true
+            }));
+        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
+    }
+
+    document.ready(function() {
+        tocbot.init(obj_merge(tocbot_default_config, {
+            collapseDepth: 6
+        }));
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        // b.innerText = expanded ? 'Expand all' : 'Collapse all';
+        b.innerText = expanded ? '展开目录' : '关闭目录';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+    
+
+    
+    <article class="post-wrap">
+        <header class="post-header">
+            <h1 class="post-title">Deep Agents学习笔记</h1>
+            
+                <div class="post-meta">
+                    
+                        Author: <a itemprop="author" rel="author" href="/">Henry Li</a>&nbsp;&nbsp;
+                    
+
+                    
+                        <span class="post-time">
+                        Date: <a href="#">2026-11-29</a>&nbsp;&nbsp;
+                        </span>
+                    
+                    
+                        <span class="post-category">
+                    Category:
+                            
+                                <a href="/categories/%E6%8A%80%E6%9C%AF%E9%80%9F%E8%AE%B0/">技术速记</a>
+                            &nbsp;&nbsp;
+                        </span>
+                    
+                    <!-- 添加本文阅读量 -->
+                        <span id="busuanzi_container_page_pv">
+                        本文阅读量: <span id="busuanzi_value_page_pv"></span> 次
+                        </span>
+
+                </div>
+            
+        </header>
+
+        <div class="post-content">
+            <h1 id="1-Deep-Agents-解决什么问题"><a href="#1-Deep-Agents-解决什么问题" class="headerlink" title="1. Deep Agents 解决什么问题"></a>1. Deep Agents 解决什么问题</h1><p>Deep Agents 官方概览：<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/deepagents/overview">https://docs.langchain.com/oss/python/deepagents/overview</a></p>
+<p>让模型把一条反馈归类，一次调用就能看到结果。要它整理一周的产品周报，工作就多了几步：查原始记录、区分已完成和待处理、写初稿、逐条核对来源。Python 包 <code>deepagents</code> 把任务清单、文件工具和子 Agent 放进同一个执行环境，主 Agent 可以按需要调用它们。</p>
+<table>
+<thead>
+<tr>
+<th>工作</th>
+<th>用到的能力</th>
+<th>周报中的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录进度</td>
+<td>任务清单</td>
+<td>区分已收集、待核对、已成稿</td>
+</tr>
+<tr>
+<td>保存材料</td>
+<td>虚拟文件系统</td>
+<td>把初稿写入 <code>/weekly.md</code>，之后按需读取</td>
+</tr>
+<tr>
+<td>单独检查一个问题</td>
+<td>子 Agent</td>
+<td>让核对者找出初稿里缺少依据的句子</td>
+</tr>
+<tr>
+<td>继续多轮任务</td>
+<td>检查点</td>
+<td>在同一线程追加一句「把待处理事项移到第一段」</td>
+</tr>
+</tbody></table>
+<h1 id="2-实践：把三条反馈整理成周报"><a href="#2-实践：把三条反馈整理成周报" class="headerlink" title="2. 实践：把三条反馈整理成周报"></a>2. 实践：把三条反馈整理成周报</h1><h2 id="2-1-环境与数据"><a href="#2-1-环境与数据" class="headerlink" title="2.1 环境与数据"></a>2.1 环境与数据</h2><p>在 Python 3.11 虚拟环境中执行 <code>python -m pip install deepagents langchain-openai</code>。</p>
+<p>准备 <code>OPENAI_API_KEY</code>，再把环境变量 <code>CHAT_MODEL</code> 设置为账号可用、支持工具调用的 <code>openai:模型名</code>。</p>
+<p>本例把三条原始记录直接写进函数，便于逐项核对输出。</p>
+<p>下面两段按顺序保存为 <code>weekly.py</code>。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">from</span> deepagents <span class="keyword">import</span> create_deep_agent</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read_feedback</span>() -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;读取本周产品反馈原文，每条记录都带有可引用的编号。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;\n&quot;</span>.join([</span><br><span class="line">        <span class="string">&quot;F01：已修复导出表格时中文列名乱码。&quot;</span>,</span><br><span class="line">        <span class="string">&quot;F02：用户希望支持按标签筛选，目前尚未排期。&quot;</span>,</span><br><span class="line">        <span class="string">&quot;F03：帮助页新增了重置筛选条件的操作说明。&quot;</span>,</span><br><span class="line">    ])</span><br><span class="line"></span><br><span class="line">reviewer = &#123;</span><br><span class="line">    <span class="string">&quot;name&quot;</span>: <span class="string">&quot;fact-checker&quot;</span>,</span><br><span class="line">    <span class="string">&quot;description&quot;</span>: <span class="string">&quot;在周报交稿前，逐句核对初稿与原始反馈。&quot;</span>,</span><br><span class="line">    <span class="string">&quot;system_prompt&quot;</span>: <span class="string">&quot;读取反馈。给出需要改动的句子、原始编号和原因。&quot;</span>,</span><br><span class="line">    <span class="string">&quot;tools&quot;</span>: [read_feedback],</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-2-创建主-Agent"><a href="#2-2-创建主-Agent" class="headerlink" title="2.2 创建主 Agent"></a>2.2 创建主 Agent</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">agent = create_deep_agent(</span><br><span class="line">    model=os.environ[<span class="string">&quot;CHAT_MODEL&quot;</span>],</span><br><span class="line">    tools=[read_feedback],</span><br><span class="line">    subagents=[reviewer],</span><br><span class="line">    system_prompt=(</span><br><span class="line">        <span class="string">&quot;你负责写产品周报。先读反馈，再按已完成、待处理两组起草。&quot;</span></span><br><span class="line">        <span class="string">&quot;把初稿和核对目标交给 fact-checker，根据意见修订，&quot;</span></span><br><span class="line">        <span class="string">&quot;将成稿写入 /weekly.md，并在最终回复里给出成稿全文。&quot;</span></span><br><span class="line">    ),</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">result = agent.invoke(&#123;</span><br><span class="line">    <span class="string">&quot;messages&quot;</span>: [&#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;整理本周周报，每项附原始编号。&quot;</span>&#125;]</span><br><span class="line">&#125;)</span><br><span class="line"><span class="built_in">print</span>(result[<span class="string">&quot;messages&quot;</span>][-<span class="number">1</span>].content)</span><br></pre></td></tr></table></figure>
+
+<p>运行 <code>python weekly.py</code>。验收时找三个编号：F01 和 F03 属于已完成，F02 属于待处理。如果成稿写成「本周已上线标签筛选」，即使三条编号都齐全，也说明核对失败。检查过程时可以查看返回状态里的消息和工具调用。</p>
+<h1 id="3-文件究竟写在哪里"><a href="#3-文件究竟写在哪里" class="headerlink" title="3. 文件究竟写在哪里"></a>3. 文件究竟写在哪里</h1><p>例子采用默认的 <code>StateBackend</code>。<code>/weekly.md</code> 存在 Agent 的线程状态里，因此在运行脚本的目录执行 <code>ls</code> 看不到这份周报。若希望程序直接交付一个本地文件，可以把最后回复的纯文本写入项目目录；若希望 Agent 自己分段读写磁盘文件，则要配置文件后端。</p>
+<table>
+<thead>
+<tr>
+<th>后端</th>
+<th>文件保存位置</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>StateBackend</td>
+<td>当前线程状态</td>
+<td>初稿、临时材料。搭配检查点可在同一线程继续</td>
+</tr>
+<tr>
+<td>FilesystemBackend</td>
+<td>配置的本地目录</td>
+<td>与编辑器共同读写周报文件</td>
+</tr>
+<tr>
+<td>StoreBackend</td>
+<td>配置的 Store 命名空间</td>
+<td>多个线程复用同一用户的写作偏好</td>
+</tr>
+</tbody></table>
+<h1 id="4-【补充】怎么把任务交给子-Agent"><a href="#4-【补充】怎么把任务交给子-Agent" class="headerlink" title="4. 【补充】怎么把任务交给子 Agent"></a>4. 【补充】怎么把任务交给子 Agent</h1><p>默认隔离模式下，子 Agent 根据主 Agent 交给它的任务描述工作。因此「再看看」通常给得太少。可以交代三个信息：<strong>待核对的初稿、可用的原始材料、需要返回的结果格式</strong>。上例给核对者单独配置了 <code>read_feedback</code>，它能自行取得原文，也能指出「未排期」被改成「下周上线」这种细小但重要的偏差。</p>
+<p>练习时把 F02 改成「已进入排期，发布日期未定」，再次运行脚本。合格的周报应更新排期状态，同时保留发布日期待定；这项检查比比较两次回答的措辞更有用。</p>
+<h1 id="5-规划、多轮任务与会话恢复"><a href="#5-规划、多轮任务与会话恢复" class="headerlink" title="5. 规划、多轮任务与会话恢复"></a>5. 规划、多轮任务与会话恢复</h1><p>周报任务可以拆成「收集反馈 → 草拟 → 核对 → 交稿」。任务清单适合帮助模型安排下一步；完成状态最好还有可验证的依据，例如「每个反馈编号都出现在草稿里」。如果给模型的任务只有「查一下 F02」，直接查询工具就足够了。</p>
+<p>下面沿用第 2 节的 read_feedback、reviewer 和 CHAT_MODEL，演示同一线程二次修改。首次要求把草稿写进线程文件，第二次只提交修改要求。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langgraph.checkpoint.memory <span class="keyword">import</span> InMemorySaver</span><br><span class="line"></span><br><span class="line">editor = create_deep_agent(</span><br><span class="line">    model=os.environ[<span class="string">&quot;CHAT_MODEL&quot;</span>], tools=[read_feedback], subagents=[reviewer],</span><br><span class="line">    checkpointer=InMemorySaver(),</span><br><span class="line">    system_prompt=<span class="string">&quot;根据原始反馈写周报，将每次修订写回 /weekly.md。&quot;</span>,</span><br><span class="line">)</span><br><span class="line">cfg = &#123;<span class="string">&quot;configurable&quot;</span>: &#123;<span class="string">&quot;thread_id&quot;</span>: <span class="string">&quot;weekly-demo-A&quot;</span>&#125;&#125;</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">revise</span>(<span class="params">text</span>):</span><br><span class="line">    result = editor.invoke(&#123;<span class="string">&quot;messages&quot;</span>: [&#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: text&#125;]&#125;, config=cfg)</span><br><span class="line">    <span class="keyword">return</span> result[<span class="string">&quot;messages&quot;</span>][-<span class="number">1</span>].content</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(revise(<span class="string">&quot;读取反馈，写两段周报并保存，告诉我引用了哪些编号。&quot;</span>))</span><br><span class="line"><span class="built_in">print</span>(revise(<span class="string">&quot;读取刚才的 /weekly.md，把待处理放在第一段，保存修订。&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<p>检查第二轮是否读取了已有文件、引用编号是否仍齐全。换一个全新的 thread_id 并让 Agent 只列文件，默认 StateBackend 的新线程应看不到此前的草稿。两个调用必须复用同一个内存检查点实例；另开 Python 进程时要使用可持久化的检查点。</p>
+<h1 id="6-上下文管理：长材料放在哪里"><a href="#6-上下文管理：长材料放在哪里" class="headerlink" title="6. 上下文管理：长材料放在哪里"></a>6. 上下文管理：长材料放在哪里</h1><p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/deepagents/context-engineering">https://docs.langchain.com/oss/python/deepagents/context-engineering</a></p>
+<p>一次查出 500 条反馈，如果主 Agent 把全部原文带入每轮对话，核对第 318 条也会反复携带其余 499 条。Deep Agents 提供文件工具、长结果转存和历史压缩等机制。具体触发阈值随配置和模型变化，练习时可从消息里观察路径提示、摘要和后续的读取操作。</p>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>怎么用在周报里</th>
+<th>验证办法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大结果转存</td>
+<td>原始记录写入文件，消息保留路径和简短说明</td>
+<td>让核对者按编号回读原文</td>
+</tr>
+<tr>
+<td>按需检索</td>
+<td>先用 grep 定位 F318，再读附近几行</td>
+<td>检查引用能否回到同一条记录</td>
+</tr>
+<tr>
+<td>历史摘要</td>
+<td>将早期讨论压缩，最近几轮保留细节</td>
+<td>比较摘要前后的截止日期和未决事项</td>
+</tr>
+<tr>
+<td>子任务隔离</td>
+<td>核对者读明细，主 Agent 收到结论、编号和路径</td>
+<td>看主会话是否重复出现大段原始材料</td>
+</tr>
+</tbody></table>
+<p><strong>怎样写交接信息</strong>：给子 Agent 的输入写明目标文件、允许引用的数据集、核对范围和返回格式。例如「检查 &#x2F;weekly.md 第二段，逐条返回 原句 &#x2F; 反馈编号 &#x2F; 建议修改」。长材料随后还要复查时，先保留可读原件，再压缩工作记录。仅凭摘要通常无法还原某位用户的准确措辞。</p>
+<h1 id="7-Skills、记忆与工具的分工"><a href="#7-Skills、记忆与工具的分工" class="headerlink" title="7. Skills、记忆与工具的分工"></a>7. Skills、记忆与工具的分工</h1><p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/deepagents/memory">https://docs.langchain.com/oss/python/deepagents/memory</a></p>
+<p>「先标反馈编号，再区分已上线和已排期」是可重复使用的工作方法。「本团队周报使用中文」是跨任务偏好。「读取反馈系统」则需要能访问数据的工具。三者分开维护，修改周报写法时就不用改反馈查询代码。</p>
+<h2 id="7-1-写一个最小技能文件"><a href="#7-1-写一个最小技能文件" class="headerlink" title="7.1 写一个最小技能文件"></a>7.1 写一个最小技能文件</h2><p>在后端可见的技能目录里建立 <code>skills/weekly-review/SKILL.md</code>。首次发现技能时可以只用名称和描述判断是否适用，执行任务时再读取详细步骤。</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">name: weekly-review</span><br><span class="line"><span class="section">description: 核对产品周报的完成状态和反馈编号，适用于交稿前审阅。</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line"><span class="bullet">1.</span> 按编号定位每条反馈原文。</span><br><span class="line"><span class="bullet">2.</span> 圈出初稿里提到的发布日期，对照原文检查日期是否已确定。</span><br><span class="line"><span class="bullet">3.</span> 只列需要修改的句子，附原始编号和替换建议。</span><br></pre></td></tr></table></figure>
+
+<p>将 <code>skills=[&quot;/skills/&quot;]</code> 传给 create_deep_agent，并让 backend 实际能读到这个目录。默认线程文件系统和电脑上的项目目录是两个位置；把技能文件保存在硬盘时，需要配置映射到该项目的文件后端。</p>
+<h2 id="7-2-用路径路由区分草稿和跨周偏好"><a href="#7-2-用路径路由区分草稿和跨周偏好" class="headerlink" title="7.2 用路径路由区分草稿和跨周偏好"></a>7.2 用路径路由区分草稿和跨周偏好</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> deepagents.backends <span class="keyword">import</span> CompositeBackend, StateBackend, StoreBackend</span><br><span class="line"><span class="keyword">from</span> langgraph.store.memory <span class="keyword">import</span> InMemoryStore</span><br><span class="line"></span><br><span class="line">backend = CompositeBackend(</span><br><span class="line">    default=StateBackend(),</span><br><span class="line">    routes=&#123;<span class="string">&quot;/memories/&quot;</span>: StoreBackend(namespace=<span class="keyword">lambda</span> rt: (<span class="string">&quot;demo-team&quot;</span>, <span class="string">&quot;weekly&quot;</span>))&#125;,</span><br><span class="line">)</span><br><span class="line"><span class="comment"># 创建 Agent 时同时传 backend=backend 和 store=InMemoryStore()。</span></span><br></pre></td></tr></table></figure>
+
+<p><code>/weekly.md</code> 走默认后端；<code>/memories/style.md</code> 走 Store。示例的固定命名空间只用于单团队练习。服务多团队时，要从运行时身份生成命名空间；跨线程共享和进程重启后可恢复是两个独立要求。</p>
+<h1 id="8-中间件与人工审批"><a href="#8-中间件与人工审批" class="headerlink" title="8. 中间件与人工审批"></a>8. 中间件与人工审批</h1><p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/deepagents/human-in-the-loop">https://docs.langchain.com/oss/python/deepagents/human-in-the-loop</a></p>
+<p>常用做法是把「生成草稿」和「提交发布」拆成不同工具。模型可以多次修改草稿，只有调用提交工具时暂停。下面用一个只返回字符串的演示工具，方便观察审批过程。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> langgraph.checkpoint.memory <span class="keyword">import</span> InMemorySaver</span><br><span class="line"><span class="keyword">from</span> langgraph.types <span class="keyword">import</span> Command</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">submit_weekly</span>(<span class="params">title: <span class="built_in">str</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;提交指定标题的周报，返回演示回执。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">f&quot;收到周报：<span class="subst">&#123;title&#125;</span>&quot;</span></span><br><span class="line"></span><br><span class="line">approval_agent = create_deep_agent(</span><br><span class="line">    model=os.environ[<span class="string">&quot;CHAT_MODEL&quot;</span>], tools=[submit_weekly],</span><br><span class="line">    interrupt_on=&#123;<span class="string">&quot;submit_weekly&quot;</span>: &#123;<span class="string">&quot;allowed_decisions&quot;</span>: [<span class="string">&quot;approve&quot;</span>, <span class="string">&quot;reject&quot;</span>]&#125;&#125;,</span><br><span class="line">    checkpointer=InMemorySaver(),</span><br><span class="line">)</span><br><span class="line">config = &#123;<span class="string">&quot;configurable&quot;</span>: &#123;<span class="string">&quot;thread_id&quot;</span>: <span class="string">&quot;weekly-approval&quot;</span>&#125;&#125;</span><br><span class="line">pending = approval_agent.invoke(</span><br><span class="line">    &#123;<span class="string">&quot;messages&quot;</span>: [&#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;调用提交工具，标题是第 12 周周报。&quot;</span>&#125;]&#125;,</span><br><span class="line">    config=config,</span><br><span class="line">)</span><br><span class="line"><span class="keyword">if</span> pending.get(<span class="string">&quot;__interrupt__&quot;</span>):</span><br><span class="line">    request = pending[<span class="string">&quot;__interrupt__&quot;</span>][<span class="number">0</span>].value</span><br><span class="line">    <span class="keyword">for</span> action <span class="keyword">in</span> request[<span class="string">&quot;action_requests&quot;</span>]:</span><br><span class="line">        <span class="built_in">print</span>(action[<span class="string">&quot;name&quot;</span>], action[<span class="string">&quot;args&quot;</span>])</span><br><span class="line">    <span class="comment"># 本地练习统一拒绝，真实界面逐项收集决定并保持顺序。</span></span><br><span class="line">    decisions = [&#123;<span class="string">&quot;type&quot;</span>: <span class="string">&quot;reject&quot;</span>, <span class="string">&quot;message&quot;</span>: <span class="string">&quot;本次仅预览&quot;</span>&#125; <span class="keyword">for</span> _ <span class="keyword">in</span> request[<span class="string">&quot;action_requests&quot;</span>]]</span><br><span class="line">    outcome = approval_agent.invoke(Command(resume=&#123;<span class="string">&quot;decisions&quot;</span>: decisions&#125;), config=config)</span><br></pre></td></tr></table></figure>
+
+<p>要观察「拟调用」与「已执行」的区别，可以在 submit_weekly 函数内加一行打印。出现中断只说明模型提出了动作。一次包含多个动作时，审批回复需要与动作顺序对应。对外发布还应由业务工具检查操作者权限，并处理重复提交。</p>
+<h1 id="9-成本、权限与评估"><a href="#9-成本、权限与评估" class="headerlink" title="9. 成本、权限与评估"></a>9. 成本、权限与评估</h1><ul>
+<li><strong>分工成本</strong>：主 Agent 和每个子 Agent 都可能发起多轮模型调用。比较「单 Agent」和「主 Agent 加核对者」时，同时记录错引数、模型调用次数、总耗时，才能判断委派是否值得。</li>
+<li><strong>工具范围</strong>：核对者只需读原始反馈。文件工具负责读写，执行命令需要支持执行的后端。处理陌生项目时可将执行环节放在限制资源与目录的沙箱中。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/deepagents/backends">后端与沙箱</a></li>
+<li><strong>可重复评估</strong>：准备三组固定反馈，分别覆盖状态混淆、两条互相矛盾、缺少日期。先核对是否遗漏编号，再核对每个断言能否找到原文依据，最后检查交付文件是否真实存在。把「已写好」的回复和读取成稿的结果分别记录。</li>
+</ul>
+
+        </div>
+
+      <div style="background-color: #f9f9f9; border-left: 5px solid #007acc; padding: 10px; margin: 20px 0;">
+        <strong>📢 转载须知：</strong>本站点内容采用
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 协议</a>进行许可，转载请注明原文链接和作者信息
+      </div>
+
+
+        <!--  -->
+        <section class="post-tags">
+            <div>
+                <span>标签:</span>
+                <span class="tag">
+                    
+                    
+                        <a href="/tags/AI/"># AI</a>
+                    
+                        <a href="/tags/Deep-Agents/"># Deep Agents</a>
+                    
+                        
+                </span>
+            </div>
+            <div>
+                <a href="javascript:window.history.back();">返回</a>
+                <span>· </span>
+                <a href="/">主页</a>
+            </div>
+        </section>
+        <section class="post-nav">
+            
+                <a class="prev" rel="prev" href="/2026/12/04/MCP%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">MCP学习笔记</a>
+            
+            
+            <a class="next" rel="next" href="/2026/11/28/LangGraph%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">LangGraph学习笔记</a>
+            
+        </section>
+
+
+    </article>
+</div>
+
+            </div>
+            <!-- <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© Henry Li | Powered by Hexo</a> & Chic</a></span>
+    </div>
+</footer> -->
+<!-- <footer id="footer" class="footer">
+  <div class="copyright">
+    <span>© 2025 Henry Li | Powered by Hexo</a> & Chic</a></span>
+    <br>
+    <span id="busuanzi_container_site_uv">本站总访客数: <span id="busuanzi_value_site_uv"></span> 人,</span>
+    <span id="busuanzi_container_site_pv">本站总访问量: <span id="busuanzi_value_site_pv"></span> 次</span>
+    <br>
+    <span> <a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc/4.0/">
+      <img alt="CC BY-NC 4.0" style="position:relative; top:2px;" src="https://licensebuttons.net/l/by-nc/4.0/80x15.png" />
+      </a>除特别声明外，本站点内容采用<a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    CC BY-NC-SA 4.0 协议</a>进行许可，转载请注明出处。
+<span>
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</footer> -->
+<footer id="footer" class="footer" style="font-size:0.3em;line-height:1.5">
+  <br>
+  <div class="copyright">
+    <span>© 2025 Henry Li | Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank" rel="noopener">Chic</a></span>
+    <br>
+    <span id="busuanzi_container_site_uv">本站总访客数: <span id="busuanzi_value_site_uv"></span> 人,</span>
+    <span id="busuanzi_container_site_pv">本站总访问量: <span id="busuanzi_value_site_pv"></span> 次</span>
+    <br>
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+      <img alt="CC BY-NC-SA 4.0" style="position:relative; top:3px;" src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" />
+    </a>本站点内容采用
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+      CC BY-NC-SA 4.0 版权协议</a>进行许可，转载请注明原文链接和作者信息
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</footer>
+    </div>
+</body>
+
+</html>

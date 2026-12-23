@@ -13,7 +13,7 @@
 
 
 
-<title>Docker笔记 | Henry&#39;s Blog</title>
+<title>Docker笔记 | Hao&#39;s Blog</title>
 
 
 
@@ -109,7 +109,7 @@
         <header>
     <nav class="navbar">
         <div class="container">
-            <div class="navbar-header header-logo"><a href="/">Henry&#39;s Blog</a></div>
+            <div class="navbar-header header-logo"><a href="/">Hao&#39;s Blog</a></div>
             <div class="menu navbar-right">
                 
                 <a class="menu-item" href="/archives">文章</a>
@@ -132,7 +132,7 @@
         <div class="container">
             <div class="navbar-header">
                 <div>
-                    <a href="/">Henry&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                    <a href="/">Hao&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
                 </div>
                 <div class="menu-toggle" onclick="mobileBtn()">
                     <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
@@ -282,8 +282,6 @@
 <p><strong>容器&#x2F;Container</strong>：镜像中的应用程序运行后形成的进程就是容器，就像是面向对象程序设计中的类和对象一样，镜像是静态的定义，容器是镜像运行时的实体。只是Docker会给容器做隔离，又对外不可见。容器可以被创建、启动、停止、删除、暂停等。</p>
 <p><img src="/../images/docker/docker.png" alt="docker架构"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Docker 镜像：</span><br><span class="line">科大镜像：https://docker.mirrors.ustc.edu.cn/</span><br><span class="line">网易：https://hub-mirror.c.163.com/</span><br><span class="line">阿里云：https://&lt;你的ID&gt;.mirror.aliyuncs.com</span><br><span class="line">七牛云加速器：https://reg-mirror.qiniu.com</span><br><span class="line"></span><br><span class="line">阿里云镜像获取地址：https://cr.console.aliyun.com/cn-hangzhou/instances/mirrors，</span><br></pre></td></tr></table></figure>
-
-
 
 <h1 id="2、Docker命令"><a href="#2、Docker命令" class="headerlink" title="2、Docker命令"></a>2、Docker命令</h1><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#启动Docker服务</span></span><br><span class="line"><span class="variable">$systemctl</span> start docker</span><br><span class="line"></span><br><span class="line"><span class="comment">#停止Docker服务</span></span><br><span class="line"><span class="variable">$systemctl</span> stop docker</span><br><span class="line"></span><br><span class="line"><span class="comment">#重启Docker服务</span></span><br><span class="line"><span class="variable">$systemctl</span> restart docker</span><br><span class="line"></span><br><span class="line"><span class="comment">#查看Docker服务状态</span></span><br><span class="line"><span class="variable">$systemctl</span> status docker</span><br><span class="line"></span><br><span class="line"><span class="comment">#开机自启动Docker服务</span></span><br><span class="line"><span class="variable">$systemctl</span> <span class="built_in">enable</span> docker</span><br><span class="line"></span><br><span class="line"><span class="comment">#取消开机自启动docker</span></span><br><span class="line">systemctl disenable docker</span><br></pre></td></tr></table></figure>
 
@@ -818,7 +816,30 @@
 <p><code>docker build命令</code></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$docker</span> build -t my-app:1.0 .</span><br><span class="line">该命令在当前目录（.）下查找名为 <span class="string">&quot;Dockerfile&quot;</span> 的文件</span><br><span class="line">        ↓</span><br><span class="line">找到 → 按它构建镜像</span><br><span class="line">找不到 → 报错：failed to <span class="built_in">read</span> dockerfile</span><br><span class="line">如果文件名不是 Dockerfile，必须用 -f 指定：</span><br><span class="line">docker build -f Dockerfile.dev -t my-app:dev .</span><br></pre></td></tr></table></figure>
 
-<h2 id="7-2-Dockerfile文件"><a href="#7-2-Dockerfile文件" class="headerlink" title="7.2 Dockerfile文件"></a>7.2 Dockerfile文件</h2><p><strong>Dockerfile 没有后缀名</strong>，它就是一个名为 <code>Dockerfile</code> 的纯文本文件</p>
+<h2 id="7-2-Dockerfile文件"><a href="#7-2-Dockerfile文件" class="headerlink" title="7.2 Dockerfile文件"></a>7.2 Dockerfile文件</h2><p>“先写代码，后补Docker”</p>
+<ul>
+<li><strong>开发效率最高</strong>：在本地直接运行和调试代码，利用你熟悉的 IDE、热重载和调试器，体验是最流畅的。Docker 主要用于解决<strong>环境一致性和交付</strong>问题</li>
+<li><strong>Compose 本身不强制要求 Dockerfile</strong>：如果你的开发模式是“本地改代码 + 卷挂载同步到容器 + 依赖用官方镜像”，那么 <code>docker-compose.yml</code> 甚至可以完全不引用 Dockerfile。</li>
+<li><strong>Docker 是“交付时”的工具</strong>：Dockerfile 的核心价值在于<strong>可复现性</strong>，这个目标是在你准备交付、部署或共享项目时才需要达成的。</li>
+</ul>
+<p>什么时候必须“补上”Dockerfile</p>
+<ul>
+<li><strong>需要将依赖固化进镜像</strong>：你的 Node.js 项目需要把 <code>node_modules</code> 提前打包进去，而不是依赖卷挂载，以保证在任何环境下依赖都是一致的。</li>
+<li><strong>需要安装系统级依赖</strong>：你的 Python 或 Node 应用依赖某些系统库（如 <code>libpq-dev</code>、图像处理库），这些无法通过语言包管理器直接安装，必须在构建镜像时用 <code>apt-get</code> 等命令完成。</li>
+<li><strong>需要自定义基础镜像</strong>：你想在官方镜像基础上做一些配置或优化，而不是直接使用默认的 <code>node</code> 或 <code>python</code> 镜像。</li>
+<li><strong>准备生产部署</strong>：生产环境通常<strong>不</strong>会挂载本地代码卷，而是运行一个完全自包含的、不可变的镜像。这时，一个经过优化的 Dockerfile 是必须的。</li>
+</ul>
+<p>“后补”时的关键实践：</p>
+<ol>
+<li><strong>务必添加 <code>.dockerignore</code> 文件</strong>：这是后补时最容易遗漏的一步。Docker 在构建时会把整个目录（构建上下文）发送给守护进程。如果你不忽略 <code>node_modules</code>、<code>.venv</code>、<code>.git</code>、<code>.env</code> 等文件，构建会变得极慢，镜像也会异常臃肿，甚至可能把本地密钥打包进去。</li>
+<li><strong>利用分层缓存，合理安排指令顺序</strong>：Dockerfile 的每条指令都会生成一层。对于需要安装依赖的项目，应该<strong>先复制依赖清单并安装，再复制业务代码</strong>。这样，当你只修改了代码而没有改动依赖时，重建镜像就能直接复用之前安装依赖的缓存层，大大加快构建速度。</li>
+<li><strong>生产环境考虑多阶段构建</strong>：对于前端或需要编译的后端语言，这是减小最终镜像体积的标准做法。例如，在一个阶段用完整的构建工具编译出产物，在下一个阶段只把产物复制到一个极简的运行时镜像中，从而让最终交付的镜像不包含任何构建工具。</li>
+<li><strong>将 Dockerfile 与代码一起版本控制</strong>：既然 Dockerfile 描述的是“如何构建你的应用”，它就应该和源代码一样，被提交到 Git 仓库中。这样，每次代码变更时，构建逻辑的变更也有迹可循。</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Step1:安装操作系统/基础镜像</span><br><span class="line">Step2:安装JavaScript运行环境(NodejS)</span><br><span class="line">Step3:复制应用程序、依赖包、配置文件</span><br><span class="line">Step4:执行启动命令运行程序</span><br></pre></td></tr></table></figure>
+
+<p>一个常见的误解是 <code>FROM ubuntu</code> 或 <code>FROM centos</code> 才是“正宗”的起点。实际上，<strong><code>node:20-alpine</code>、<code>openjdk:17-jre-alpine</code>、<code>python:3.11-slim</code> 这些官方镜像本身就是基于某个最小化操作系统（如 Alpine Linux 或 Debian Slim）构建的</strong>，并且已经预装了必要的运行时环境。直接使用这些官方语言镜像，比从 <code>ubuntu</code> 开始再手动安装 Node、Java 或 Python <strong>更安全、更轻量、更标准</strong>。</p>
+<p><strong>Dockerfile 没有后缀名</strong>，它就是一个名为 <code>Dockerfile</code> 的纯文本文件</p>
 <p>不过，文件名<strong>不强制</strong>必须是 <code>Dockerfile</code>，你可以用 <code>-f</code> 参数指定任意名称，例如：</p>
 <table>
 <thead>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta name="author" content="Henry Li">
+
+
+
+
+
+<title>LangGraph学习笔记 | Hao&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/favicon.ico">
+
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/script.js"></script>
+    
+    <script src="/js/tocbot.min.js"></script>
+    
+
+
+
+    
+    
+        <!-- MathJax配置，可通过单美元符号书写行内公式等 -->
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+    "HTML-CSS": {
+        preferredFont: "TeX",
+        availableFonts: ["STIX","TeX"],
+        linebreaks: { automatic:true },
+        EqnChunk: (MathJax.Hub.Browser.isMobile ? 10 : 50)
+    },
+    tex2jax: {
+        inlineMath: [ ["$", "$"], ["\\(","\\)"] ],
+        processEscapes: true,
+        ignoreClass: "tex2jax_ignore|dno",
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+        equationNumbers: { autoNumber: "AMS" },
+        noUndefined: { attributes: { mathcolor: "red", mathbackground: "#FFEEEE", mathsize: "90%" } },
+        Macros: { href: "{}" }
+    },
+    messageStyle: "none"
+    });
+</script>
+<!-- 给MathJax元素添加has-jax class -->
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+<!-- 通过连接CDN加载MathJax的js代码 -->
+<script type="text/javascript" async
+        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+
+    
+
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+    <script>
+        // this function is used to check current theme before page loaded.
+        (() => {
+            const pagebody = document.getElementsByTagName('body')[0]
+
+            function setTheme(status) {
+
+                if (status === 'dark') {
+                    window.sessionStorage.theme = 'dark'
+                    pagebody.classList.add('dark-theme');
+
+                } else if (status === 'light') {
+                    window.sessionStorage.theme = 'light'
+                    pagebody.classList.remove('dark-theme');
+                }
+            };
+
+            setTheme(window.sessionStorage.theme)
+        })();
+    </script>
+
+    <div class="wrapper">
+        <header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-header header-logo"><a href="/">Hao&#39;s Blog</a></div>
+            <div class="menu navbar-right">
+                
+                <a class="menu-item" href="/archives">文章</a>
+                
+                <a class="menu-item" href="/category">分类</a>
+                
+                <a class="menu-item" href="/tag">标签</a>
+                
+                <a class="menu-item" href="/about">关于</a>
+                
+                
+                <input id="switch_default" type="checkbox" class="switch_default">
+                <label for="switch_default" class="toggleBtn"></label>
+            </div>
+        </div>
+    </nav>
+
+    
+    <nav class="navbar-mobile" id="nav-mobile">
+        <div class="container">
+            <div class="navbar-header">
+                <div>
+                    <a href="/">Hao&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
+                </div>
+                <div class="menu-toggle" onclick="mobileBtn()">
+                    <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 17.27q-.213 0-.356-.145T4 16.768t.144-.356t.356-.143h15q.213 0 .356.144q.144.144.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.144T4 11.999t.144-.356t.356-.143h15q.213 0 .356.144t.144.357t-.144.356t-.356.143zm0-4.77q-.213 0-.356-.143Q4 7.443 4 7.23t.144-.356t.356-.143h15q.213 0 .356.144T20 7.23t-.144.356t-.356.144z"/></svg>
+                    <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols Light by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 12.708l-5.246 5.246q-.14.14-.344.15t-.364-.15t-.16-.354t.16-.354L11.292 12L6.046 6.754q-.14-.14-.15-.344t.15-.364t.354-.16t.354.16L12 11.292l5.246-5.246q.14-.14.345-.15q.203-.01.363.15t.16.354t-.16.354L12.708 12l5.246 5.246q.14.14.15.345q.01.203-.15.363t-.354.16t-.354-.16z"/></svg>
+                </div>
+            </div>
+            <div class="menu" id="mobile-menu">
+                
+                <a class="menu-item" href="/archives">文章</a>
+                
+                <a class="menu-item" href="/category">分类</a>
+                
+                <a class="menu-item" href="/tag">标签</a>
+                
+                <a class="menu-item" href="/about">关于</a>
+                
+            </div>
+        </div>
+    </nav>
+
+</header>
+<script>
+    var mobileBtn = function f() {
+        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
+        var mobileMenu = document.getElementById("mobile-menu");
+        if (toggleMenu.classList.contains("active")) {
+            toggleMenu.classList.remove("active")
+            mobileMenu.classList.remove("active")
+        } else {
+            toggleMenu.classList.add("active")
+            mobileMenu.classList.add("active")
+        }
+    }
+</script>
+            <div class="main">
+                <div class="container">
+    
+    
+        <div class="post-toc">
+    <div class="tocbot-list">
+    </div>
+    <div class="tocbot-list-menu">
+        <a class="tocbot-toc-expand" onclick="expand_toc()">关闭目录</a>
+        <a onclick="go_top()">回到顶部</a>
+        <a onclick="go_bottom()">前往底部</a>
+    </div>
+</div>
+
+<script>
+    var tocbot_timer;
+    var DEPTH_MAX = 6; // 为 6 时展开所有
+    var tocbot_default_config = {
+        tocSelector: '.tocbot-list',
+        contentSelector: '.post-content',
+        headingSelector: 'h1, h2, h3, h4, h5',
+        orderedList: false,
+        scrollSmooth: true,
+        onClick: extend_click,
+    };
+
+    function extend_click() {
+        clearTimeout(tocbot_timer);
+        tocbot_timer = setTimeout(function() {
+            tocbot.refresh(obj_merge(tocbot_default_config, {
+                hasInnerContainers: true
+            }));
+        }, 420); // 这个值是由 tocbot 源码里定义的 scrollSmoothDuration 得来的
+    }
+
+    document.ready(function() {
+        tocbot.init(obj_merge(tocbot_default_config, {
+            collapseDepth: 6
+        }));
+    });
+
+    function expand_toc() {
+        var b = document.querySelector('.tocbot-toc-expand');
+        var expanded = b.getAttribute('data-expanded');
+        expanded ? b.removeAttribute('data-expanded') : b.setAttribute('data-expanded', true);
+        tocbot.refresh(obj_merge(tocbot_default_config, {
+            collapseDepth: expanded ? 1 : DEPTH_MAX
+        }));
+        // b.innerText = expanded ? 'Expand all' : 'Collapse all';
+        b.innerText = expanded ? '展开目录' : '关闭目录';
+    }
+
+    function go_top() {
+        window.scrollTo(0, 0);
+    }
+
+    function go_bottom() {
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function obj_merge(target, source) {
+        for (var item in source) {
+            if (source.hasOwnProperty(item)) {
+                target[item] = source[item];
+            }
+        }
+        return target;
+    }
+</script>
+    
+
+    
+    <article class="post-wrap">
+        <header class="post-header">
+            <h1 class="post-title">LangGraph学习笔记</h1>
+            
+                <div class="post-meta">
+                    
+                        Author: <a itemprop="author" rel="author" href="/">Henry Li</a>&nbsp;&nbsp;
+                    
+
+                    
+                        <span class="post-time">
+                        Date: <a href="#">2026-11-28</a>&nbsp;&nbsp;
+                        </span>
+                    
+                    
+                        <span class="post-category">
+                    Category:
+                            
+                                <a href="/categories/%E6%8A%80%E6%9C%AF%E9%80%9F%E8%AE%B0/">技术速记</a>
+                            &nbsp;&nbsp;
+                        </span>
+                    
+                    <!-- 添加本文阅读量 -->
+                        <span id="busuanzi_container_page_pv">
+                        本文阅读量: <span id="busuanzi_value_page_pv"></span> 次
+                        </span>
+
+                </div>
+            
+        </header>
+
+        <div class="post-content">
+            <p>官方文档：<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/overview">https://docs.langchain.com/oss/python/langgraph/overview</a></p>
+<h1 id="1-图、节点与状态"><a href="#1-图、节点与状态" class="headerlink" title="1. 图、节点与状态"></a>1. 图、节点与状态</h1><p>做一个校稿流程。提交草稿后，程序先检查有没有标题。有标题的草稿交给编辑确认，缺标题的直接退回。这里有两条执行路径，还有一个需要等待人工输入的地方，适合用 LangGraph 写成图。节点可以执行普通 Python 函数，也可以在需要生成或理解文本时调用模型。</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>作用</th>
+<th>校稿例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>State</td>
+<td>保存各步骤共用的数据</td>
+<td>标题、处理结果</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>读取状态，返回本步骤更新的字段</td>
+<td>退回草稿</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>指定下一个节点</td>
+<td>确认后结束</td>
+</tr>
+<tr>
+<td>Conditional edge</td>
+<td>根据当前状态选路径</td>
+<td>有标题进入确认节点</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>保存线程的执行位置与状态</td>
+<td>等编辑返回后恢复</td>
+</tr>
+</tbody></table>
+<h1 id="2-实践：一张能暂停的校稿图"><a href="#2-实践：一张能暂停的校稿图" class="headerlink" title="2. 实践：一张能暂停的校稿图"></a>2. 实践：一张能暂停的校稿图</h1><h2 id="2-1-定义状态和节点"><a href="#2-1-定义状态和节点" class="headerlink" title="2.1 定义状态和节点"></a>2.1 定义状态和节点</h2><p>使用 Python 3.11，执行 <code>python -m pip install langgraph</code>。下面两段顺序放进 <code>review_graph.py</code></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> <span class="type">Literal</span></span><br><span class="line"><span class="keyword">from</span> typing_extensions <span class="keyword">import</span> NotRequired, TypedDict</span><br><span class="line"><span class="keyword">from</span> langgraph.checkpoint.memory <span class="keyword">import</span> InMemorySaver</span><br><span class="line"><span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> END, START, StateGraph</span><br><span class="line"><span class="keyword">from</span> langgraph.types <span class="keyword">import</span> Command, interrupt</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Draft</span>(<span class="title class_ inherited__">TypedDict</span>):</span><br><span class="line">    title: <span class="built_in">str</span></span><br><span class="line">    status: NotRequired[<span class="built_in">str</span>]  <span class="comment"># 由执行过的节点写入</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">choose_path</span>(<span class="params">state: Draft</span>) -&gt; <span class="type">Literal</span>[<span class="string">&quot;review&quot;</span>, <span class="string">&quot;reject&quot;</span>]:</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;review&quot;</span> <span class="keyword">if</span> state[<span class="string">&quot;title&quot;</span>].strip() <span class="keyword">else</span> <span class="string">&quot;reject&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">reject</span>(<span class="params">state: Draft</span>):</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: <span class="string">&quot;退回补标题&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">review</span>(<span class="params">state: Draft</span>):</span><br><span class="line">    <span class="comment"># 首次到达时暂停。恢复后，interrupt 返回调用方传入的布尔值。</span></span><br><span class="line">    approved = interrupt(&#123;<span class="string">&quot;title&quot;</span>: state[<span class="string">&quot;title&quot;</span>], <span class="string">&quot;question&quot;</span>: <span class="string">&quot;同意发布吗？&quot;</span>&#125;)</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: <span class="string">&quot;通过&quot;</span> <span class="keyword">if</span> approved <span class="keyword">is</span> <span class="literal">True</span> <span class="keyword">else</span> <span class="string">&quot;退回修改&quot;</span>&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-2-连接并运行"><a href="#2-2-连接并运行" class="headerlink" title="2.2 连接并运行"></a>2.2 连接并运行</h2><p>中断与恢复：<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/interrupts">https://docs.langchain.com/oss/python/langgraph/interrupts</a></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">builder = StateGraph(Draft)</span><br><span class="line">builder.add_node(<span class="string">&quot;review&quot;</span>, review)</span><br><span class="line">builder.add_node(<span class="string">&quot;reject&quot;</span>, reject)</span><br><span class="line">builder.add_conditional_edges(START, choose_path, &#123;<span class="string">&quot;review&quot;</span>: <span class="string">&quot;review&quot;</span>, <span class="string">&quot;reject&quot;</span>: <span class="string">&quot;reject&quot;</span>&#125;)</span><br><span class="line">builder.add_edge(<span class="string">&quot;reject&quot;</span>, END)</span><br><span class="line">builder.add_edge(<span class="string">&quot;review&quot;</span>, END)</span><br><span class="line">graph = builder.<span class="built_in">compile</span>(checkpointer=InMemorySaver())</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">thread</span>(<span class="params">name: <span class="built_in">str</span></span>):</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;configurable&quot;</span>: &#123;<span class="string">&quot;thread_id&quot;</span>: name&#125;&#125;</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(graph.invoke(&#123;<span class="string">&quot;title&quot;</span>: <span class="string">&quot; &quot;</span>&#125;, config=thread(<span class="string">&quot;draft-1&quot;</span>))[<span class="string">&quot;status&quot;</span>])</span><br><span class="line"></span><br><span class="line">config = thread(<span class="string">&quot;draft-2&quot;</span>)</span><br><span class="line">paused = graph.invoke(&#123;<span class="string">&quot;title&quot;</span>: <span class="string">&quot;用 Python 写工具&quot;</span>&#125;, config=config)</span><br><span class="line"><span class="built_in">print</span>(paused[<span class="string">&quot;__interrupt__&quot;</span>][<span class="number">0</span>].value)</span><br><span class="line">finished = graph.invoke(Command(resume=<span class="literal">True</span>), config=config)</span><br><span class="line"><span class="built_in">print</span>(finished[<span class="string">&quot;status&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+<p>运行 <code>python review_graph.py</code>。第一行应为「退回补标题」，第二行有待确认的标题和问题，第三行为「通过」。再用新的线程编号运行一次，把恢复参数</p>
+<h1 id="3-为什么恢复要带原来的线程编号"><a href="#3-为什么恢复要带原来的线程编号" class="headerlink" title="3. 为什么恢复要带原来的线程编号"></a>3. 为什么恢复要带原来的线程编号</h1><p>持久化：<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/persistence">https://docs.langchain.com/oss/python/langgraph/persistence</a></p>
+<p>检查点保存的是某条线程的执行现场。上例的 <code>draft-1</code> 已经结束，<code>draft-2</code> 在等待编辑输入时才有待恢复的中断。需要展示审核界面时，可以把线程编号和问题一起交给前端，提交决定时带回同一编号。</p>
+<p><strong>容易忽略的地方</strong>：恢复执行时会从被中断节点的开头重新运行。如果在 <code>interrupt()</code> 前发送邮件，恢复时可能再发一次。可以单设一个通过后的通知节点，并用草稿编号和版本作为发送记录的唯一键，便于重试。示例的内存检查点随进程退出而消失，跨进程审批要配置数据库检查点。</p>
+<h1 id="4-观察节点实际写了什么"><a href="#4-观察节点实际写了什么" class="headerlink" title="4. 观察节点实际写了什么"></a>4. 观察节点实际写了什么</h1><p>流式输出：<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/streaming">https://docs.langchain.com/oss/python/langgraph/streaming</a></p>
+<p>把下面的代码接在示例末尾，单独跑一份缺标题草稿。<code>updates</code> 模式可以看到节点名和局部更新，适合定位某个状态字段在哪一步被改写。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> update <span class="keyword">in</span> graph.stream(</span><br><span class="line">    &#123;<span class="string">&quot;title&quot;</span>: <span class="string">&quot;&quot;</span>&#125;, config=thread(<span class="string">&quot;draft-3&quot;</span>), stream_mode=<span class="string">&quot;updates&quot;</span></span><br><span class="line">):</span><br><span class="line">    <span class="built_in">print</span>(update)  <span class="comment"># 观察 reject 节点写入的 status</span></span><br></pre></td></tr></table></figure>
+
+<p>节点返回的字典会合并到状态。普通字段后续更新时会覆盖原值。如果设计两个并行节点同时追加审稿意见，可以为意见列表指定 reducer（合并函数），明确两组意见怎样汇总。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/graph-api">Graph API</a></p>
+<h1 id="5-State-怎么拆，Reducer-怎么选"><a href="#5-State-怎么拆，Reducer-怎么选" class="headerlink" title="5. State 怎么拆，Reducer 怎么选"></a>5. State 怎么拆，Reducer 怎么选</h1><p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/graph-api">https://docs.langchain.com/oss/python/langgraph/graph-api</a></p>
+<p>把状态想成一张由多个节点共同填写的表。标题适合覆盖，审稿意见适合积累，消息需要按 ID 更新。选错合并方式会出现两类问题：并行节点争写同一个标量，或者每次返回全量列表让旧记录被重复追加。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>节点返回值</th>
+<th>合并方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>status</td>
+<td>最新状态</td>
+<td>普通字段由一次更新覆盖</td>
+</tr>
+<tr>
+<td>findings</td>
+<td>本节点新发现的意见列表</td>
+<td>用 Annotated 声明列表相加</td>
+</tr>
+<tr>
+<td>messages</td>
+<td>新消息、带原 ID 的修订、删除指令</td>
+<td>MessagesState 内置 add_messages</td>
+</tr>
+</tbody></table>
+<h2 id="5-1-实践：让两个检查同时运行"><a href="#5-1-实践：让两个检查同时运行" class="headerlink" title="5.1 实践：让两个检查同时运行"></a>5.1 实践：让两个检查同时运行</h2><p>独立保存为 <code>parallel_review.py</code>。两个节点各写一份增量，汇总节点在两项检查都结束后运行。把标题换成一个不足六个字符的标题，可以看到两条意见。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> operator <span class="keyword">import</span> add</span><br><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> Annotated</span><br><span class="line"><span class="keyword">from</span> typing_extensions <span class="keyword">import</span> NotRequired, TypedDict</span><br><span class="line"><span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> StateGraph, START, END</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ReviewState</span>(<span class="title class_ inherited__">TypedDict</span>):</span><br><span class="line">    title: <span class="built_in">str</span></span><br><span class="line">    body: <span class="built_in">str</span></span><br><span class="line">    findings: Annotated[<span class="built_in">list</span>[<span class="built_in">str</span>], add]</span><br><span class="line">    verdict: NotRequired[<span class="built_in">str</span>]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_title</span>(<span class="params">state: ReviewState</span>):</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;findings&quot;</span>: [<span class="string">&quot;标题太短&quot;</span>] <span class="keyword">if</span> <span class="built_in">len</span>(state[<span class="string">&quot;title&quot;</span>]) &lt; <span class="number">6</span> <span class="keyword">else</span> []&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">check_source</span>(<span class="params">state: ReviewState</span>):</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;findings&quot;</span>: [<span class="string">&quot;缺少资料来源&quot;</span>] <span class="keyword">if</span> <span class="string">&quot;来源&quot;</span> <span class="keyword">not</span> <span class="keyword">in</span> state[<span class="string">&quot;body&quot;</span>] <span class="keyword">else</span> []&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">merge</span>(<span class="params">state: ReviewState</span>):</span><br><span class="line">    issues = <span class="built_in">sorted</span>(state[<span class="string">&quot;findings&quot;</span>])</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;verdict&quot;</span>: <span class="string">&quot;、&quot;</span>.join(issues) <span class="keyword">if</span> issues <span class="keyword">else</span> <span class="string">&quot;通过&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line">builder = StateGraph(ReviewState)</span><br><span class="line">builder.add_node(<span class="string">&quot;title_check&quot;</span>, check_title)</span><br><span class="line">builder.add_node(<span class="string">&quot;source_check&quot;</span>, check_source)</span><br><span class="line">builder.add_node(<span class="string">&quot;merge&quot;</span>, merge)</span><br><span class="line"><span class="keyword">for</span> name <span class="keyword">in</span> (<span class="string">&quot;title_check&quot;</span>, <span class="string">&quot;source_check&quot;</span>):</span><br><span class="line">    builder.add_edge(START, name)</span><br><span class="line">builder.add_edge([<span class="string">&quot;title_check&quot;</span>, <span class="string">&quot;source_check&quot;</span>], <span class="string">&quot;merge&quot;</span>)</span><br><span class="line">builder.add_edge(<span class="string">&quot;merge&quot;</span>, END)</span><br><span class="line">parallel = builder.<span class="built_in">compile</span>()</span><br><span class="line"><span class="built_in">print</span>(parallel.invoke(&#123;<span class="string">&quot;title&quot;</span>: <span class="string">&quot;工作流学习笔记&quot;</span>, <span class="string">&quot;body&quot;</span>: <span class="string">&quot;正文&quot;</span>, <span class="string">&quot;findings&quot;</span>: []&#125;)[<span class="string">&quot;verdict&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+<p>预期输出「缺少资料来源」。如果标题检查返回 <code>state[&quot;findings&quot;] + 新意见</code>，reducer 还会把历史再加一遍。并行结果对顺序有要求时，可以让每条意见带章节号，在汇总节点排序。</p>
+<h2 id="5-2-节点数在运行前还不知道怎么办"><a href="#5-2-节点数在运行前还不知道怎么办" class="headerlink" title="5.2 节点数在运行前还不知道怎么办"></a>5.2 节点数在运行前还不知道怎么办</h2><p>两项固定检查可以显式连边。「每个章节各审一次」则要等读到草稿才知道节点要执行几次。可在条件边的路由函数中为每章返回一个 <code>Send</code>，将每份输入交给同一类工作节点。工作节点返回带章节号的结果，汇总字段用 reducer 合并。空章节列表应直接路由到结束或汇总节点。</p>
+<h1 id="6-分支剪枝与循环终止"><a href="#6-分支剪枝与循环终止" class="headerlink" title="6. 分支剪枝与循环终止"></a>6. 分支剪枝与循环终止</h1><p>一个完整的修稿循环可能是「检查 → 修改 → 再检查」。如果草稿已经合格，应直接结束；如果修改次数达到上限，应保留未解决的问题交给编辑。<strong>剪枝条件</strong>决定哪些步骤值得继续执行，<strong>recursion_limit</strong> 限制图的执行步数，触及上限会抛出错误。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> <span class="type">Literal</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">next_step</span>(<span class="params">state: <span class="built_in">dict</span></span>) -&gt; <span class="type">Literal</span>[<span class="string">&quot;finish&quot;</span>, <span class="string">&quot;revise&quot;</span>, <span class="string">&quot;manual&quot;</span>]:</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> state[<span class="string">&quot;issues&quot;</span>]:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;finish&quot;</span></span><br><span class="line">    <span class="keyword">if</span> state[<span class="string">&quot;attempts&quot;</span>] &gt;= <span class="number">2</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;manual&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;revise&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">assert</span> next_step(&#123;<span class="string">&quot;issues&quot;</span>: [], <span class="string">&quot;attempts&quot;</span>: <span class="number">0</span>&#125;) == <span class="string">&quot;finish&quot;</span></span><br><span class="line"><span class="keyword">assert</span> next_step(&#123;<span class="string">&quot;issues&quot;</span>: [<span class="string">&quot;缺出处&quot;</span>], <span class="string">&quot;attempts&quot;</span>: <span class="number">1</span>&#125;) == <span class="string">&quot;revise&quot;</span></span><br><span class="line"><span class="keyword">assert</span> next_step(&#123;<span class="string">&quot;issues&quot;</span>: [<span class="string">&quot;缺出处&quot;</span>], <span class="string">&quot;attempts&quot;</span>: <span class="number">2</span>&#125;) == <span class="string">&quot;manual&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>把 next_step 挂到检查节点的条件边，令「修改」节点每完成一次尝试就把 attempts 加一。「缺出处且输入材料中没有出处」还可以直接转人工，省掉无法补全证据的生成步骤。若节点要在同一步写状态并指定下一站，可以返回 <code>Command(update=..., goto=...)</code>。同一个节点已有固定出边时要留意：动态 goto 和固定出边都可能被执行。</p>
+<h1 id="7-检查点、历史与恢复"><a href="#7-检查点、历史与恢复" class="headerlink" title="7. 检查点、历史与恢复"></a>7. 检查点、历史与恢复</h1><p><a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/persistence">https://docs.langchain.com/oss/python/langgraph/persistence</a></p>
+<p>每个线程可有多个检查点。当前值能回答「现在什么状态」，检查点历史能回答「何时走进这个分支」。下面接第 2 节的 review_graph.py，沿用其中的 graph 和 config。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">current = graph.get_state(config)</span><br><span class="line"><span class="built_in">print</span>(current.values, current.<span class="built_in">next</span>)</span><br><span class="line"><span class="keyword">for</span> snapshot <span class="keyword">in</span> graph.get_state_history(config):</span><br><span class="line">    <span class="built_in">print</span>(snapshot.config[<span class="string">&quot;configurable&quot;</span>][<span class="string">&quot;checkpoint_id&quot;</span>], snapshot.<span class="built_in">next</span>)</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>用法</th>
+<th>观察点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>get_state</td>
+<td>取一份线程快照</td>
+<td>values 看字段，next 看下一批节点</td>
+</tr>
+<tr>
+<td>get_state_history</td>
+<td>浏览历史快照</td>
+<td>找到状态或路由发生变化的步骤</td>
+</tr>
+<tr>
+<td>update_state</td>
+<td>向指定快照提交状态更新</td>
+<td>更新也经过 reducer，历史可形成新分支</td>
+</tr>
+<tr>
+<td>invoke(Command(resume&#x3D;…))</td>
+<td>向暂停的 interrupt 提交回复</td>
+<td>使用同一线程，回复类型应符合节点约定</td>
+</tr>
+</tbody></table>
+<p>复盘错误决定时，可从旧快照试另一种输入。图重新经过模型或外部服务时会实际发起调用。测试中把「发送通知」换成记录调用次数的函数，就能看出回放和恢复是否产生重复副作用。</p>
+<h1 id="8-临时故障、重试与幂等"><a href="#8-临时故障、重试与幂等" class="headerlink" title="8. 临时故障、重试与幂等"></a>8. 临时故障、重试与幂等</h1><p>节点重试适合限流、网络超时等临时失败。输入缺少标题这类业务结果应沿条件边流转，否则只会把同一份无效输入重复执行。下面是离线实验，故意让第一次查询超时。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> typing_extensions <span class="keyword">import</span> TypedDict</span><br><span class="line"><span class="keyword">from</span> langgraph.graph <span class="keyword">import</span> StateGraph, START, END</span><br><span class="line"><span class="keyword">from</span> langgraph.types <span class="keyword">import</span> RetryPolicy</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Lookup</span>(<span class="title class_ inherited__">TypedDict</span>):</span><br><span class="line">    source: <span class="built_in">str</span></span><br><span class="line"></span><br><span class="line">calls = []</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">lookup</span>(<span class="params">state: Lookup</span>):</span><br><span class="line">    calls.append(state[<span class="string">&quot;source&quot;</span>])</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(calls) == <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">raise</span> TimeoutError(<span class="string">&quot;模拟一次超时&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;source&quot;</span>: <span class="string">&quot;已取得出处&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line">g = StateGraph(Lookup)</span><br><span class="line">g.add_node(<span class="string">&quot;lookup&quot;</span>, lookup, retry_policy=RetryPolicy(</span><br><span class="line">    max_attempts=<span class="number">2</span>, initial_interval=<span class="number">0.01</span>, jitter=<span class="literal">False</span>, retry_on=TimeoutError,</span><br><span class="line">))</span><br><span class="line">g.add_edge(START, <span class="string">&quot;lookup&quot;</span>)</span><br><span class="line">g.add_edge(<span class="string">&quot;lookup&quot;</span>, END)</span><br><span class="line"><span class="built_in">print</span>(g.<span class="built_in">compile</span>().invoke(&#123;<span class="string">&quot;source&quot;</span>: <span class="string">&quot;待取得&quot;</span>&#125;), <span class="built_in">len</span>(calls))</span><br></pre></td></tr></table></figure>
+
+<p>预期调用两次。若写入第三方系统后才发生超时，本地无法仅凭超时判断对方是否已经写入。应把同一个发布编号用于每次重试，让接收方识别重复请求。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/fault-tolerance">容错</a></p>
+<h1 id="9-子图、流与测试"><a href="#9-子图、流与测试" class="headerlink" title="9. 子图、流与测试"></a>9. 子图、流与测试</h1><p><strong>子图</strong>适合把「事实核查」独立成一个可复用的流程。父子图共用字段时，可把已编译子图注册为节点。若父图保存整篇草稿、子图只接受段落和候选出处，可以写一个适配节点做输入输出映射，让核查的临时状态留在子图。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">子图</a></p>
+<p><strong>流式输出的选择</strong>：updates 关注节点改动，values 关注完整状态，messages 用于模型消息片段和元数据，custom 可输出业务进度。前端展示「正在核对第 3 章」适合 custom；调试 reducer 时同时看节点更新和汇总后的状态更容易发现重复追加。<a target="_blank" rel="noopener" href="https://docs.langchain.com/oss/python/langgraph/streaming">Streaming</a></p>
+<p><strong>测试顺序</strong>：先直接调用节点函数，断言它只返回应写的字段；再用固定状态检查每条路由；最后编译整图，覆盖并行汇合、中断后同意、中断后拒绝、临时故障重试和达到循环上限。每个完整用例使用独立线程，避免前一个检查点影响本次结果。</p>
+
+        </div>
+
+      <div style="background-color: #f9f9f9; border-left: 5px solid #007acc; padding: 10px; margin: 20px 0;">
+        <strong>📢 转载须知：</strong>本站点内容采用
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0 协议</a>进行许可，转载请注明原文链接和作者信息
+      </div>
+
+
+        <!--  -->
+        <section class="post-tags">
+            <div>
+                <span>标签:</span>
+                <span class="tag">
+                    
+                    
+                        <a href="/tags/AI/"># AI</a>
+                    
+                        <a href="/tags/LangGraph/"># LangGraph</a>
+                    
+                        
+                </span>
+            </div>
+            <div>
+                <a href="javascript:window.history.back();">返回</a>
+                <span>· </span>
+                <a href="/">主页</a>
+            </div>
+        </section>
+        <section class="post-nav">
+            
+                <a class="prev" rel="prev" href="/2026/11/29/Deep%20Agents%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">Deep Agents学习笔记</a>
+            
+            
+            <a class="next" rel="next" href="/2026/11/28/LangChain%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">LangChain学习笔记</a>
+            
+        </section>
+
+
+    </article>
+</div>
+
+            </div>
+            <!-- <footer id="footer" class="footer">
+    <div class="copyright">
+        <span>© Henry Li | Powered by Hexo</a> & Chic</a></span>
+    </div>
+</footer> -->
+<!-- <footer id="footer" class="footer">
+  <div class="copyright">
+    <span>© 2025 Henry Li | Powered by Hexo</a> & Chic</a></span>
+    <br>
+    <span id="busuanzi_container_site_uv">本站总访客数: <span id="busuanzi_value_site_uv"></span> 人,</span>
+    <span id="busuanzi_container_site_pv">本站总访问量: <span id="busuanzi_value_site_pv"></span> 次</span>
+    <br>
+    <span> <a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc/4.0/">
+      <img alt="CC BY-NC 4.0" style="position:relative; top:2px;" src="https://licensebuttons.net/l/by-nc/4.0/80x15.png" />
+      </a>除特别声明外，本站点内容采用<a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+    CC BY-NC-SA 4.0 协议</a>进行许可，转载请注明出处。
+<span>
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</footer> -->
+<footer id="footer" class="footer" style="font-size:0.3em;line-height:1.5">
+  <br>
+  <div class="copyright">
+    <span>© 2025 Henry Li | Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank" rel="noopener">Chic</a></span>
+    <br>
+    <span id="busuanzi_container_site_uv">本站总访客数: <span id="busuanzi_value_site_uv"></span> 人,</span>
+    <span id="busuanzi_container_site_pv">本站总访问量: <span id="busuanzi_value_site_pv"></span> 次</span>
+    <br>
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+      <img alt="CC BY-NC-SA 4.0" style="position:relative; top:3px;" src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" />
+    </a>本站点内容采用
+    <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+      CC BY-NC-SA 4.0 版权协议</a>进行许可，转载请注明原文链接和作者信息
+  </div>
+
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</footer>
+    </div>
+</body>
+
+</html>

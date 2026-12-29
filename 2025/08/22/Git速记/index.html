@@ -271,7 +271,7 @@
         </header>
 
         <div class="post-content">
-            <h1 id="场景"><a href="#场景" class="headerlink" title="场景"></a>场景</h1><h3 id="1-新建仓库"><a href="#1-新建仓库" class="headerlink" title="1. 新建仓库"></a>1. 新建仓库</h3><blockquote>
+            <h1 id="〇、常用场景"><a href="#〇、常用场景" class="headerlink" title="〇、常用场景"></a>〇、常用场景</h1><h3 id="1-新建仓库"><a href="#1-新建仓库" class="headerlink" title="1. 新建仓库"></a>1. 新建仓库</h3><blockquote>
 <p>本地已有项目，新建 git 仓库并推送到远程</p>
 </blockquote>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">1. GitHub新建仓库：</span><br><span class="line">https://github.com -&gt; new repository -&gt; 输入名字等选项 -&gt;Create repository</span><br><span class="line"></span><br><span class="line">2.同步到远程</span><br><span class="line"><span class="comment"># 1. 进入你的项目文件夹</span></span><br><span class="line"><span class="built_in">cd</span> ./your_project</span><br><span class="line"><span class="comment"># 2. 初始化本地git仓库，生成隐藏的 .git 文件夹</span></span><br><span class="line">git init</span><br><span class="line"><span class="comment"># 可选：把默认分支改成main（新版默认main，老版本是master）</span></span><br><span class="line">git branch -M main</span><br><span class="line"><span class="comment"># 3. 添加所有文件到暂存区</span></span><br><span class="line">git add .</span><br><span class="line"><span class="comment"># 4. 提交到本地仓库，引号里写提交备注,方便review</span></span><br><span class="line">git commit -m <span class="string">&quot;first commit&quot;</span></span><br><span class="line"><span class="comment"># 5. 关联远程仓库，把下面url换成你复制的远程仓库地址</span></span><br><span class="line">git remote add origin https://gitee.com/xxx/xxx.git</span><br><span class="line"><span class="comment"># 6. 推送到远程main分支</span></span><br><span class="line">git push -u origin main</span><br><span class="line"><span class="comment">#除第一次外，可简化为</span></span><br><span class="line"><span class="comment">#git push</span></span><br></pre></td></tr></table></figure>
@@ -321,7 +321,7 @@
 
 
 
-<h1 id="1-Git介绍"><a href="#1-Git介绍" class="headerlink" title="1. Git介绍"></a>1. Git介绍</h1><p>开源、分布式、直接记录快照、专针对数据</p>
+<h1 id="一、Git介绍"><a href="#一、Git介绍" class="headerlink" title="一、Git介绍"></a>一、Git介绍</h1><p>开源、分布式、直接记录快照、专针对数据</p>
 <h2 id="1-1-仓库概念"><a href="#1-1-仓库概念" class="headerlink" title="1.1 仓库概念"></a>1.1 仓库概念</h2><ol>
 <li>工作区：workspace，电脑能看到的目录，<strong>写代码的地方</strong>，通过git init创建的代码库，但不包括 .git文件(版本库)</li>
 <li>暂存区&#x2F;索引：Index&#x2F;Stage，<strong>保存暂时信息</strong>，通过git add操作存入的地方(.git&#x2F;index)，</li>
@@ -350,7 +350,7 @@
 <h3 id="4-文本编辑器-可选"><a href="#4-文本编辑器-可选" class="headerlink" title="4. 文本编辑器(可选)"></a>4. 文本编辑器(可选)</h3><p>Git会使用操作系统默认的文本编辑器，也可指定</p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git config --global core.editor emacs</span><br></pre></td></tr></table></figure>
 
-<h1 id="2-本地操作"><a href="#2-本地操作" class="headerlink" title="2. 本地操作"></a>2. 本地操作</h1><p><img src="/../images/git/git-local.jpeg" alt="本地操作"></p>
+<h1 id="二、本地操作"><a href="#二、本地操作" class="headerlink" title="二、本地操作"></a>二、本地操作</h1><p><img src="/../images/git/git-local.jpeg" alt="本地操作"></p>
 <h2 id="2-1-新建仓库-init-clone"><a href="#2-1-新建仓库-init-clone" class="headerlink" title="2.1 新建仓库(init &amp;clone)"></a>2.1 新建仓库(init &amp;clone)</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">初始化文件夹</span></span><br><span class="line">git init        #文件夹内初始化</span><br><span class="line">git init dir    #指定文件夹内</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">拉取远程仓库</span></span><br><span class="line">git clone &lt;repo&gt;        #克隆远程仓库</span><br><span class="line">git clone &lt;repo&gt; &lt;dir&gt;  #克隆远程仓库到指定文件夹</span><br></pre></td></tr></table></figure>
 
 <h2 id="2-2-提交代码流程-add-commit"><a href="#2-2-提交代码流程-add-commit" class="headerlink" title="2.2 提交代码流程(add &amp; commit)"></a>2.2 提交代码流程(add &amp; commit)</h2><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">#</span><span class="language-bash">添加到暂存区</span></span><br><span class="line">git add .                #当前目录所有文件到暂存区</span><br><span class="line">git add dir|file       #指定目录或文件到暂存区</span><br><span class="line">git add file1 file2 ...  #添加多个文件到暂存区</span><br><span class="line"><span class="meta prompt_"></span></span><br><span class="line"><span class="meta prompt_">#</span><span class="language-bash">添加到本地库</span></span><br><span class="line">git commit -m “msg”     #自动将暂存区所有内容存入本地库</span><br><span class="line">git commit file1 file2 ... -m “msg”        #添加暂存区的指定文件到本地库</span><br><span class="line">git commit -am “msg”    #直接将工作区文件加入本地库</span><br></pre></td></tr></table></figure>
@@ -383,7 +383,7 @@
 <p><img src="/../images/git/git-checkout.png" alt="分支操作"></p>
 <figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">git branch    #列出所有分支</span><br><span class="line">git branch branch_name      #创建分支（但不会指向该分支）</span><br><span class="line">git checkout branch_name    #切换分支，Git会用最近版本替换工作区内容</span><br><span class="line"><span class="meta prompt_"># </span><span class="language-bash">git checkout -b branch_name <span class="comment">#创建分支，并直接进入，等于branch+checkout</span></span></span><br><span class="line">git branch -d branch_name   #删除分支</span><br><span class="line">git merge branch_name       #分支合并，将指定分支合并到本分支，都存在本地库中</span><br></pre></td></tr></table></figure>
 
-<h1 id="3-远程库操作"><a href="#3-远程库操作" class="headerlink" title="3. 远程库操作"></a>3. 远程库操作</h1><p>若是想和其他开发人员合作，需要将数据放到共同的服务器上</p>
+<h1 id="三、远程库操作"><a href="#三、远程库操作" class="headerlink" title="三、远程库操作"></a>三、远程库操作</h1><p>若是想和其他开发人员合作，需要将数据放到共同的服务器上</p>
 <p><img src="/../images/git/git-github.png" alt="远程库操作"></p>
 <p>GitHub项目的三个操作</p>
 <ol>
@@ -605,7 +605,7 @@
 <td>可以直接存 SHA，进入 detached</td>
 </tr>
 </tbody></table>
-<h1 id="4-团队合作"><a href="#4-团队合作" class="headerlink" title="4. 团队合作"></a>4. 团队合作</h1><h2 id="4-1-团队内部合作"><a href="#4-1-团队内部合作" class="headerlink" title="4.1 团队内部合作"></a>4.1 团队内部合作</h2><p><img src="/../images/git/git-inner-teamwork.png" alt="团队内部合作"></p>
+<h1 id="四、团队合作"><a href="#四、团队合作" class="headerlink" title="四、团队合作"></a>四、团队合作</h1><h2 id="4-1-团队内部合作"><a href="#4-1-团队内部合作" class="headerlink" title="4.1 团队内部合作"></a>4.1 团队内部合作</h2><p><img src="/../images/git/git-inner-teamwork.png" alt="团队内部合作"></p>
 <ol>
 <li>团队1创建项目，保存origin地址</li>
 <li>团队2根据origin地址进行fork操作，然后克隆到本地仓库进行修改</li>
